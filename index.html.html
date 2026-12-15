@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>22.000 Kez Seni Seviyorum 🌹</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#050308;color:#f7eaf3;font-family:Arial,Helvetica,sans-serif;min-height:100vh;overflow-x:hidden}
+  .page{width:min(1120px,100%);margin:auto;padding:18px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;color:#b9a8b6;font:12px monospace;padding:8px 4px 14px;border-bottom:1px solid #29202b}
+  .lights{display:flex;gap:7px}.lights i{width:9px;height:9px;border-radius:50%;display:block;background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+  .workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;padding-top:16px}
+  .visual{position:relative;min-height:650px;background:radial-gradient(ellipse at 50% 43%,#241020 0%,#0b0710 52%,#030205 100%);border:1px solid #332033;border-radius:12px;overflow:hidden}
+  canvas{display:block;width:100%;height:650px}
+  .stats{position:absolute;left:16px;top:15px;z-index:2;font:11px monospace;color:#b9a6b8;line-height:1.6}
+  .stats strong{display:block;color:#fff;font-size:25px;letter-spacing:-1px}
+  .caption{position:absolute;left:10px;right:10px;bottom:14px;text-align:center;font-weight:700;font-size:clamp(15px,2vw,21px);line-height:1.35;text-shadow:0 2px 10px #000}
+  .caption small{display:block;color:#c5aabd;font:11px monospace;margin-top:7px}
+  .side{display:flex;flex-direction:column;gap:12px}
+  .panel{background:#0b090e;border:1px solid #302632;border-radius:10px;overflow:hidden}
+  .panel-head{padding:12px 13px;border-bottom:1px solid #302632;color:#c8b8c7;font:11px monospace;display:flex;justify-content:space-between}
+  .panel-body{padding:13px;font:11px/1.7 monospace;color:#b9b1c0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .pink{color:#f28ac8}.green{color:#7ce8b2}.blue{color:#9cbcff}
+  .controls{display:flex;gap:8px;padding:12px}
+  button{border:1px solid #69445f;background:#211322;color:#f9d8ed;border-radius:7px;padding:9px 12px;cursor:pointer;font-size:12px}
+  button:hover{background:#38203a}
+  .legend{padding:10px 13px;color:#b9a6b8;font:10px monospace;border-top:1px solid #302632}
+  .footer{text-align:center;color:#766675;font:11px monospace;padding:16px}
+  @media(max-width:760px){.workspace{grid-template-columns:1fr}.visual{min-height:570px}canvas{height:570px}.side{display:grid;grid-template-columns:1fr}.page{padding:10px}.topbar{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div class="lights"><i></i><i></i><i></i></div>
+    <span>Language_of_Love — HTML · CSS · JavaScript</span>
+    <span>● LIVE</span>
+  </header>
+
+  <main class="workspace">
+    <section class="visual">
+      <div class="stats">
+        <span>LOVE MESSAGES</span>
+        <strong id="count">22,000</strong>
+        <span>117 LANGUAGES</span>
+        <strong>117</strong>
+      </div>
+      <canvas id="rose"></canvas>
+      <div class="caption">
+        POV: Sana 117 dilde, 22.000 kez “Seni seviyorum” dedim...
+        <small>HER PARÇASINDA BİR SEVGİ MESAJI VAR ♥</small>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <div class="panel-head"><span>LanguageData.json</span><span class="green">● LIVE</span></div>
+        <div class="panel-body" id="code"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><span>ANİMASYON KONTROLLERİ</span><span>01</span></div>
+        <div class="controls">
+          <button id="pause">❚❚ Duraklat</button>
+          <button id="restart">↻ Yenile</button>
+        </div>
+        <div class="legend"><span class="pink">●</span> Gül yaprakları &nbsp; <span class="green">●</span> Sap ve yapraklar &nbsp; <span class="blue">●</span> Sevgi mesajları</div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><span>ABOUT THIS PROJECT</span><span>♥</span></div>
+        <div class="panel-body"><span class="pink">const</span> message = <span class="green">"Seni seviyorum"</span>;
+
+<span class="pink">const</span> languages = 117;
+<span class="pink">const</span> repetitions = 22000;
+
+<span class="blue">// Her kelime bir parçacık.</span>
+// Her parçacık bir sevgi mesajı.
+// Bir gül, binlerce kelime...</div>
+      </section>
+    </aside>
+  </main>
+  <div class="footer">MADE WITH ♥ — Tek dosyalık HTML animasyonu</div>
+</div>
+
+<script>
+const canvas = document.getElementById("rose");
+const ctx = canvas.getContext("2d");
+const countEl = document.getElementById("count");
+const codeEl = document.getElementById("code");
+
+const words = [
+ "Seni seviyorum","I love you","Je t’aime","Te amo","Ich liebe dich",
+ "Ti amo","愛してる","사랑해","Я тебя люблю","أحبك","मैं तुमसे प्यार करता हूँ",
+ "Eu te amo","Ik hou van jou","Kocham cię","愛してます","ฉันรักคุณ",
+ "S'agapo","Mahal kita","Aš tave myliu","Volim te"," seni seviyorum ♥ "
+];
+const colors = ["#ff8acb","#f5a0d1","#d96cae","#ffc0e3","#c75a9c","#ffacd9"];
+let W=0,H=0,particles=[],floaters=[],running=true,last=0,elapsed=0;
+
+function resize(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ const rect=canvas.getBoundingClientRect();
+ W=rect.width;H=rect.height;
+ canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ createParticles();
+}
+function rosePoint(t,scale=1){
+ // Çok loblu, gül başını andıran organik dış hat
+ const r=1+0.22*Math.sin(5*t+0.5)+0.10*Math.sin(9*t)+0.06*Math.cos(13*t);
+ return {x:Math.cos(t)*r*scale,y:Math.sin(t)*r*scale};
+}
+function insideRose(x,y){
+ const a=Math.atan2(y,x),r=Math.hypot(x,y);
+ const edge=1+0.22*Math.sin(5*a+0.5)+0.10*Math.sin(9*a)+0.06*Math.cos(13*a);
+ return r<edge && r>0.12;
+}
+function createParticles(){
+ particles=[];
+ const cx=W*.5, cy=H*.39, scale=Math.min(W*.255,H*.245);
+ const target=Math.min(1150,Math.floor(W*1.45));
+ let tries=0;
+ while(particles.length<target && tries<target*20){
+   tries++;
+   const x=(Math.random()*2-1)*1.42,y=(Math.random()*2-1)*1.42;
+   if(insideRose(x,y)){
+     particles.push({x:cx+x*scale,y:cy+y*scale,ox:x,oy:y,
+       text:words[Math.floor(Math.random()*words.length)],
+       color:colors[Math.floor(Math.random()*colors.length)],
+       size:Math.random()*3.2+2.2,phase:Math.random()*Math.PI*2,
+       speed:Math.random()*.8+.3});
+   }
+ }
+ floaters=Array.from({length:95},()=>({
+   x:Math.random()*W,y:Math.random()*H,
+   text:words[Math.floor(Math.random()*words.length)],
+   size:Math.random()*7+7,alpha:Math.random()*.5+.15,
+   speed:Math.random()*.25+.08,phase:Math.random()*6
+ }));
+}
+function drawStem(cx,top,scale,time){
+ const stemTop=top+scale*.78, stemBottom=H*.91;
+ ctx.save();
+ ctx.lineCap="round";
+ const grad=ctx.createLinearGradient(cx,stemTop,cx+25,stemBottom);
+ grad.addColorStop(0,"#a1ffd0");grad.addColorStop(.4,"#29c982");grad.addColorStop(1,"#075b3b");
+ ctx.strokeStyle=grad;ctx.lineWidth=scale*.095;
+ ctx.shadowColor="#31ff9c";ctx.shadowBlur=18;
+ ctx.beginPath();ctx.moveTo(cx,stemTop);ctx.bezierCurveTo(cx-14,stemTop+55,cx+24,stemBottom-65,cx+2,stemBottom);ctx.stroke();
+ ctx.shadowBlur=12;
+ function leaf(x,y,flip){
+   ctx.save();ctx.translate(x,y);ctx.scale(flip,1);
+   ctx.fillStyle="#16a96d";ctx.strokeStyle="#72ffc0";ctx.lineWidth=1.2;
+   ctx.beginPath();ctx.moveTo(0,0);ctx.bezierCurveTo(30,-34,75,-23,82,2);ctx.bezierCurveTo(51,29,17,23,0,0);ctx.fill();ctx.stroke();
+   ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(42,0,78,2);ctx.stroke();
+   ctx.restore();
+ }
+ leaf(cx+4,stemTop+83,1);leaf(cx-5,stemTop+148,-1);
+ ctx.restore();
+}
+function drawFlower(cx,cy,scale,time){
+ ctx.save();
+ // Gülün içindeki kıvrımlı, katmanlı taç yaprakları
+ for(let layer=5;layer>=0;layer--){
+   const n=9+layer*2,rad=scale*(.22+layer*.105);
+   for(let i=0;i<n;i++){
+     const a=i*Math.PI*2/n+layer*.37+Math.sin(time*.7+layer)*.025;
+     const x=cx+Math.cos(a)*rad*.48,y=cy+Math.sin(a)*rad*.48;
+     ctx.beginPath();
+     ctx.fillStyle=layer%2?"rgba(236,105,177,.13)":"rgba(255,151,207,.11)";
+     ctx.strokeStyle="rgba(255,163,216,.2)";
+     ctx.lineWidth=1;
+     ctx.ellipse(x,y,rad*.42,rad*.23,a,0,Math.PI*2);
+     ctx.fill();ctx.stroke();
+   }
+ }
+ // Merkezde kıvrılan gül
+ ctx.beginPath();
+ for(let t=0;t<Math.PI*7;t+=.04){
+   const r=scale*.018+t/(Math.PI*7)*scale*.19;
+   const a=t+time*.18;
+   const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.82;
+   if(t===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ }
+ ctx.strokeStyle="#ffd0e8";ctx.lineWidth=2.2;ctx.shadowColor="#ff6dbd";ctx.shadowBlur=17;ctx.stroke();
+ ctx.restore();
+}
+function frame(ts){
+ requestAnimationFrame(frame);
+ if(!running)return;
+ const dt=Math.min((ts-last)/1000||0,.04);last=ts;elapsed+=dt;
+ ctx.clearRect(0,0,W,H);
+ const cx=W*.5,cy=H*.39,scale=Math.min(W*.255,H*.245);
+ // Uzakta süzülen dil cümleleri
+ floaters.forEach((f,i)=>{
+   f.y-=f.speed;
+   if(f.y<-25){f.y=H+20;f.x=Math.random()*W}
+   ctx.globalAlpha=f.alpha*(.7+.3*Math.sin(elapsed+f.phase));
+   ctx.fillStyle=i%3===0?"#e58abe":"#9d6a91";
+   ctx.font=`${f.size}px Georgia`;
+   ctx.fillText(f.text,f.x,f.y);
+ });
+ ctx.globalAlpha=1;
+ drawStem(cx,cy,scale,elapsed);
+ drawFlower(cx,cy,scale,elapsed);
+ // Gül siluetini dolduran kelime parçacıkları
+ particles.forEach((p,i)=>{
+   const drift=Math.sin(elapsed*p.speed+p.phase)*2.2;
+   const pulse=.7+.3*Math.sin(elapsed*1.8+p.phase);
+   const x=cx+p.ox*scale+drift,y=cy+p.oy*scale+Math.cos(elapsed+p.phase)*1.5;
+   ctx.globalAlpha=.45+pulse*.55;
+   ctx.fillStyle=p.color;
+   ctx.shadowColor=p.color;ctx.shadowBlur=5;
+   ctx.font=`${p.size}px Georgia`;
+   ctx.fillText(p.text,x,y);
+ });
+ ctx.shadowBlur=0;ctx.globalAlpha=1;
+ // Parlayan küçük ışıklar
+ for(let i=0;i<28;i++){
+   const x=(i*97+elapsed*9)%W,y=(i*53+Math.sin(elapsed+i)*22+H*.1)%H;
+   ctx.fillStyle="rgba(255,190,225,.65)";ctx.fillRect(x,y,1.5,1.5);
+ }
+}
+function updateCode(){
+ const snippets=[
+  ['"tr"','"Seni seviyorum"'],['"en"','"I love you"'],['"fr"','"Je t’aime"'],
+  ['"es"','"Te amo"'],['"it"','"Ti amo"'],['"ja"','"愛してる"'],
+  ['"ko"','"사랑해"'],['"de"','"Ich liebe dich"']
+ ];
+ codeEl.innerHTML=snippets.map(([a,b])=>`<span class="pink">{ "lang": ${a}, "text": <span class="green">${b}</span> }</span>,`).join("\n");
+}
+document.getElementById("pause").addEventListener("click",e=>{
+ running=!running;e.currentTarget.textContent=running?"❚❚ Duraklat":"▶ Devam et";
+ if(running)last=performance.now();
+});
+document.getElementById("restart").addEventListener("click",()=>{
+ elapsed=0;createParticles();countEl.textContent="22,000";
+});
+window.addEventListener("resize",resize);
+updateCode();resize();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
